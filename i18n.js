@@ -125,14 +125,14 @@
       btn.setAttribute('aria-label', 'Change language / ভাষা পরিবর্তন');
       btn.className = 'pf-lang-btn';
       var st = document.createElement('style');
-      st.textContent = '.pf-lang-btn{position:fixed;top:8px;right:10px;z-index:60;min-height:36px;min-width:60px;padding:0 14px;border-radius:999px;border:1px solid #2c4f8c;background:#fff;color:#2c4f8c;font:700 14px "Hind Siliguri",sans-serif;cursor:pointer;box-shadow:0 6px 16px rgba(29,47,82,.18)}';
+      st.textContent = '.pf-lang-btn{position:static;margin-left:4px;min-height:44px;min-width:64px;padding:0 16px;border-radius:999px;border:1px solid #2c4f8c;background:#fff;color:#2c4f8c;font:700 16px "Hind Siliguri",sans-serif;cursor:pointer;flex:0 0 auto}';
       document.head.appendChild(st);
       btn.onclick = function () {
         lang = en() ? 'bn' : 'en';
         try { localStorage.setItem('pf-lang', lang); } catch (e) {}
         apply();
       };
-      document.body.appendChild(btn);
+      (document.querySelector('header nav') || header).appendChild(btn);
     }
     apply();
     new MutationObserver(function () { apply(); }).observe(document.body, { childList: true, subtree: true });
