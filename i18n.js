@@ -58,7 +58,9 @@
     "বিকাশ": "bKash",
     "অর্ডার পাঠান: 01339-839456": "Send order: 01339-839456",
     "অর্ডার পাঠান: 01751-021468": "Send order: 01751-021468",
-    "আগে কার্টে প্রোডাক্ট দিন": "Please add a product to your cart first"
+    "আগে কার্টে প্রোডাক্ট দিন": "Please add a product to your cart first",
+    "WhatsApp-এ মেসেজ পাঠান": "Send on WhatsApp",
+    "বন্ধ করুন": "Close"
   };
   var ALT = {
     "N Phone Fixer লোগো": "N Phone Fixer logo",
@@ -125,7 +127,7 @@
       btn.setAttribute('aria-label', 'Change language / ভাষা পরিবর্তন');
       btn.className = 'pf-lang-btn';
       var st = document.createElement('style');
-      st.textContent = '.pf-lang-btn{position:static;margin-left:4px;min-height:44px;min-width:64px;padding:0 16px;border-radius:999px;border:1px solid #2c4f8c;background:#fff;color:#2c4f8c;font:700 16px "Hind Siliguri",sans-serif;cursor:pointer;flex:0 0 auto}';
+      st.textContent = '.pf-lang-btn{margin-left:4px;min-height:40px;min-width:64px;padding:0 16px;border-radius:999px;border:1px solid #2c4f8c;background:#fff;color:#2c4f8c;font:700 15px "Hind Siliguri",sans-serif;cursor:pointer;white-space:nowrap}';
       document.head.appendChild(st);
       btn.onclick = function () {
         lang = en() ? 'bn' : 'en';
