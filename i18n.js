@@ -119,18 +119,8 @@
   }
 
   var btn = null;
-  var saved = null;
-  try { saved = localStorage.getItem('pf-lang'); } catch (e) {}
-  if (saved === 'en' || saved === 'bn') {
-    lang = saved;
-  } else {
-    // first visit: pick the language from the browser automatically
-    var nav = (navigator.language || 'bn').toLowerCase();
-    lang = nav.indexOf('bn') === 0 ? 'bn' : 'en';
-    try { localStorage.setItem('pf-lang', lang); } catch (e) {}
-  }
-  var asked = null;
-  try { asked = localStorage.getItem('pf-asked'); } catch (e) {}
+  // site language is fixed to English: no toggle button, no language popup
+  lang = 'en';
 
   function choose(l, ov) {
     lang = l;
@@ -171,7 +161,6 @@
 
   function init() {
     apply();
-    if (!asked) askLanguage();
     new MutationObserver(function () { apply(); }).observe(document.body, { childList: true, subtree: true });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
