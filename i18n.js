@@ -129,7 +129,7 @@
         try { localStorage.setItem('pf-lang', lang); } catch (e) {}
         apply();
       };
-      header.appendChild(btn);
+      (document.querySelector('header nav') || header).appendChild(btn);
     }
     apply();
     new MutationObserver(function () { apply(); }).observe(document.body, { childList: true, subtree: true });
