@@ -60,7 +60,8 @@
     "অর্ডার পাঠান: 01751-021468": "Send order: 01751-021468",
     "আগে কার্টে প্রোডাক্ট দিন": "Please add a product to your cart first",
     "WhatsApp-এ মেসেজ পাঠান": "Send on WhatsApp",
-    "বন্ধ করুন": "Close"
+    "বন্ধ করুন": "Close",
+    "ভাষা বেছে নিন": "Choose your language"
   };
   var ALT = {
     "N Phone Fixer লোগো": "N Phone Fixer logo",
@@ -118,25 +119,59 @@
   }
 
   var btn = null;
-  function init() {
-    var header = document.querySelector('header');
-    if (header) {
-      btn = document.createElement('button');
-      btn.type = 'button';
-      btn.id = 'pf-lang';
-      btn.setAttribute('aria-label', 'Change language / ভাষা পরিবর্তন');
-      btn.className = 'pf-lang-btn';
-      var st = document.createElement('style');
-      st.textContent = '.pf-lang-btn{margin-left:4px;min-height:40px;min-width:64px;padding:0 16px;border-radius:999px;border:1px solid #2c4f8c;background:#fff;color:#2c4f8c;font:700 15px "Hind Siliguri",sans-serif;cursor:pointer;white-space:nowrap}';
-      document.head.appendChild(st);
-      btn.onclick = function () {
-        lang = en() ? 'bn' : 'en';
-        try { localStorage.setItem('pf-lang', lang); } catch (e) {}
-        apply();
-      };
-      (document.querySelector('header nav') || header).appendChild(btn);
-    }
+  var saved = null;
+  try { saved = localStorage.getItem('pf-lang'); } catch (e) {}
+  if (saved === 'en' || saved === 'bn') {
+    lang = saved;
+  } else {
+    // first visit: pick the language from the browser automatically
+    var nav = (navigator.language || 'bn').toLowerCase();
+    lang = nav.indexOf('bn') === 0 ? 'bn' : 'en';
+    try { localStorage.setItem('pf-lang', lang); } catch (e) {}
+  }
+  var asked = null;
+  try { asked = localStorage.getItem('pf-asked'); } catch (e) {}
+
+  function choose(l, ov) {
+    lang = l;
+    try { localStorage.setItem('pf-lang', l); localStorage.setItem('pf-asked', '1'); } catch (e) {}
     apply();
+    if (ov) { ov.remove(); document.body.style.overflow = ''; }
+  }
+
+  function askLanguage() {
+    var st = document.createElement('style');
+    st.textContent = '.pf-l-ov{position:fixed;inset:0;z-index:200;background:rgba(15,25,45,.6);display:flex;align-items:center;justify-content:center;padding:16px;font-family:"Hind Siliguri",sans-serif}' +
+      '.pf-l-box{background:#fffdf7;color:#1d2f52;border-radius:22px;max-width:360px;width:100%;padding:26px 22px;box-shadow:0 24px 60px rgba(0,0,0,.35);text-align:center}' +
+      '.pf-l-box h2{margin:0 0 18px;font-size:24px}' +
+      '.pf-l-box button{display:block;width:100%;min-height:50px;margin:0 0 10px;border-radius:999px;border:0;font:700 17px "Hind Siliguri",sans-serif;cursor:pointer}' +
+      '.pf-l-b1{background:#b8392b;color:#fff}.pf-l-b2{background:#2c4f8c;color:#fff}';
+    document.head.appendChild(st);
+    var ov = document.createElement('div');
+    ov.className = 'pf-l-ov';
+    var box = document.createElement('div');
+    box.className = 'pf-l-box';
+    var h = document.createElement('h2');
+    h.textContent = 'ভাষা বেছে নিন';
+    var b1 = document.createElement('button');
+    b1.type = 'button';
+    b1.className = 'pf-l-b1';
+    b1.textContent = 'বাংলা';
+    b1.onclick = function () { choose('bn', ov); };
+    var b2 = document.createElement('button');
+    b2.type = 'button';
+    b2.className = 'pf-l-b2';
+    b2.textContent = 'English';
+    b2.onclick = function () { choose('en', ov); };
+    box.append(h, b1, b2);
+    ov.appendChild(box);
+    document.body.appendChild(ov);
+    document.body.style.overflow = 'hidden';
+  }
+
+  function init() {
+    apply();
+    if (!asked) askLanguage();
     new MutationObserver(function () { apply(); }).observe(document.body, { childList: true, subtree: true });
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
