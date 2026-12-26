@@ -1,0 +1,139 @@
+(function () {
+  var DICT = {
+    "ফোন ও গ্যাজেট": "Phones & Gadgets",
+    "AirPods কেস": "AirPods Cases",
+    "ফোন কভার": "Phone Covers",
+    "গিফট আইটেম": "Gift Items",
+    "সব প্রোডাক্ট": "All Products",
+    "অর্ডার করুন": "Order now",
+    "অর্ডার": "Order",
+    "যোগাযোগ": "Contact",
+    "হোম": "Home",
+    "ফোন, কভার আর গিফট, সব এক দোকানে": "Phones, covers & gifts, all in one shop",
+    "ঈদগাহ্ পয়েন্ট, সিলেট। পছন্দের জিনিসটা আছে কি না ফোন করে জেনে নিন।": "Eidgah Point, Sylhet. Call us to check if your item is in stock.",
+    "কল করুন 01703-961509": "Call 01703-961509",
+    "(একজন ক্রেতা)": "(a customer)",
+    "দাম: দাম জানতে মেসেজ করুন": "Price: message us for price",
+    "দাম জানতে মেসেজ করুন": "Message us for price",
+    "স্মার্টফোন": "Smartphone",
+    "মোবাইল গ্যাজেট": "Mobile Gadget",
+    "পিক্সেল ডিজাইন কভার": "Pixel Design Cover",
+    "পিক্সেল কভার": "Pixel Cover",
+    "গ্লিটার ডট কভার": "Glitter Dot Cover",
+    "গ্লিটার কভার": "Glitter Cover",
+    "নীল কার্টুন কেস": "Blue Cartoon Case",
+    "কালো-গোলাপি কেস": "Black & Pink Case",
+    "গেম কন্ট্রোলার কেস": "Game Controller Case",
+    "কন্ট্রোলার কেস": "Controller Case",
+    "নরম পেন্সিল পাউচ": "Soft Pencil Pouch",
+    "পেন্সিল পাউচ": "Pencil Pouch",
+    "উলের মিনি ব্যাগ": "Woolen Mini Bag",
+    "মিনি ব্যাগ": "Mini Bag",
+    "ফোন সার্ভিসিং": "Phone Servicing",
+    "সমস্যাটি বেছে নিন, WhatsApp-এ মেসেজ তৈরি হয়ে যাবে।": "Pick an issue and a WhatsApp message will be ready.",
+    "ডিসপ্লে": "Display",
+    "ব্যাটারি": "Battery",
+    "চার্জিং": "Charging",
+    "অন্যান্য": "Other",
+    "সরাসরি মেসেজ করুন": "Message us directly",
+    "আমাদের দোকানে আসুন": "Visit our shop",
+    "Phone Fixer, ঈদগাহ্ পয়েন্ট, সিলেট": "Phone Fixer, Eidgah Point, Sylhet",
+    "Google Maps-এ রাস্তা দেখুন": "Get directions on Google Maps",
+    "প্রোঃ ইমরান আহমদ": "Prop. Imran Ahmad",
+    "ঈদগাহ্ পয়েন্ট, সিলেট": "Eidgah Point, Sylhet",
+    "বাজার করুন, WhatsApp-এ অর্ডার পাঠান": "Shop & send your order via WhatsApp",
+    "আপনার কার্ট": "Your cart",
+    "কার্টে যোগ করুন": "Add to cart",
+    "কার্ট খালি।": "Your cart is empty.",
+    "নাম": "Name",
+    "মোবাইল নম্বর": "Mobile number",
+    "ঠিকানা": "Address",
+    "ফোনের মডেল (কভার নিলে)": "Phone model (for covers)",
+    "ডেলিভারি": "Delivery",
+    "সিলেট শহরের ভেতরে": "Inside Sylhet city",
+    "সিলেটের বাইরে": "Outside Sylhet",
+    "দোকান থেকে নেব": "Pick up from shop",
+    "পেমেন্ট": "Payment",
+    "ক্যাশ অন ডেলিভারি": "Cash on delivery",
+    "বিকাশ": "bKash",
+    "অর্ডার পাঠান: 01339-839456": "Send order: 01339-839456",
+    "অর্ডার পাঠান: 01751-021468": "Send order: 01751-021468",
+    "আগে কার্টে প্রোডাক্ট দিন": "Please add a product to your cart first"
+  };
+  var ALT = {
+    "N Phone Fixer লোগো": "N Phone Fixer logo",
+    "Phone Fixer ব্যাগ ও ইয়ারবাড বক্স": "Phone Fixer bag & earbud box"
+  };
+  var TITLE = {
+    "হোম | Phone Fixer": "Home | Phone Fixer",
+    "সব প্রোডাক্ট | Phone Fixer": "All Products | Phone Fixer",
+    "অর্ডার | Phone Fixer": "Order | Phone Fixer",
+    "যোগাযোগ | Phone Fixer": "Contact | Phone Fixer"
+  };
+  var KEYS = Object.keys(DICT).sort(function (a, b) { return b.length - a.length; });
+
+  function tr(s) {
+    for (var i = 0; i < KEYS.length; i++) {
+      if (s.indexOf(KEYS[i]) > -1) s = s.split(KEYS[i]).join(DICT[KEYS[i]]);
+    }
+    return s;
+  }
+  function trMap(map, s) {
+    var k = Object.keys(map);
+    for (var i = 0; i < k.length; i++) if (s === k[i]) return map[k[i]];
+    return tr(s);
+  }
+
+  var lang = 'bn';
+  try { lang = localStorage.getItem('pf-lang') === 'en' ? 'en' : 'bn'; } catch (e) {}
+  var en = function () { return lang === 'en'; };
+
+  window.pfT = function (s) { return en() ? tr(s) : s; };
+
+  function apply() {
+    document.documentElement.lang = en() ? 'en' : 'bn';
+    var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {
+      acceptNode: function (n) {
+        var p = n.parentNode && n.parentNode.nodeName;
+        if (p === 'SCRIPT' || p === 'STYLE') return NodeFilter.FILTER_REJECT;
+        return n.nodeValue.trim() ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_SKIP;
+      }
+    });
+    var n;
+    while ((n = w.nextNode())) {
+      if (n.__bn === undefined) n.__bn = n.nodeValue;
+      var want = en() ? tr(n.__bn) : n.__bn;
+      if (n.nodeValue !== want) n.nodeValue = want;
+    }
+    document.querySelectorAll('[alt]').forEach(function (el) {
+      if (el.__alt === undefined) el.__alt = el.getAttribute('alt');
+      var want = en() ? trMap(ALT, el.__alt) : el.__alt;
+      if (el.getAttribute('alt') !== want) el.setAttribute('alt', want);
+    });
+    if (document.__t === undefined) document.__t = document.title;
+    document.title = en() ? trMap(TITLE, document.__t) : document.__t;
+    if (btn) { var lbl = en() ? 'বাংলা' : 'EN'; if (btn.textContent !== lbl) btn.textContent = lbl; }
+  }
+
+  var btn = null;
+  function init() {
+    var header = document.querySelector('header');
+    if (header) {
+      btn = document.createElement('button');
+      btn.type = 'button';
+      btn.id = 'pf-lang';
+      btn.setAttribute('aria-label', 'Change language / ভাষা পরিবর্তন');
+      btn.style.cssText = 'min-height:44px;min-width:64px;padding:0 14px;border-radius:999px;border:1px solid #2c4f8c;background:#fff;color:#2c4f8c;font:700 15px "Hind Siliguri",sans-serif;cursor:pointer';
+      btn.onclick = function () {
+        lang = en() ? 'bn' : 'en';
+        try { localStorage.setItem('pf-lang', lang); } catch (e) {}
+        apply();
+      };
+      header.appendChild(btn);
+    }
+    apply();
+    new MutationObserver(function () { apply(); }).observe(document.body, { childList: true, subtree: true });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', init);
+  else init();
+})();

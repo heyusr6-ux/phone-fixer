@@ -12,6 +12,17 @@ html.js .reveal{opacity:0}
 .float{animation:floaty 6s ease-in-out infinite}
 @media (prefers-reduced-motion:reduce){html.js .reveal{opacity:1}.reveal.in,.hero-in,.hdr,.pulse,.float{animation:none}}
 </style>
+<style id="resp">
+@media (max-width:640px){
+ h1{font-size:32px!important;line-height:1.3!important}
+ h2{font-size:24px!important}
+ header{position:static!important}
+ nav,header{gap:6px!important;padding-left:14px!important;padding-right:14px!important}
+ main,section{padding-left:16px!important;padding-right:16px!important}
+ img{max-width:100%}
+ h1 img,figure img{max-width:none}
+}
+</style>
 </head><body>
 <div style="font-family:'Hind Siliguri',sans-serif;background:#f6f3ea;color:#1d2f52"><header class="hdr" style="position:sticky;top:0;z-index:5;background:rgba(255,255,255,.6);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(221,185,98,.6);border-bottom:1px solid #e8dcb8"><nav style="margin:0 auto;max-width:1180px;box-sizing:border-box;padding:12px 24px;display:flex;flex-wrap:wrap;gap:20px;align-items:center">
 <span style="margin-right:auto;display:flex;align-items:center;gap:10px"><img src="images/logo.jpg" alt="N Phone Fixer লোগো" style="width:56px;height:56px;border-radius:50%"><strong style="font-size:24px;color:#b8392b">Phone <span style="color:#2c4f8c">Fixer</span></strong></span><a href="#phones" style="min-height:44px;display:inline-flex;align-items:center;text-decoration:none">ফোন ও গ্যাজেট</a><a href="#covers" style="min-height:44px;display:inline-flex;align-items:center;text-decoration:none">ফোন কভার</a><a href="#airpods" style="min-height:44px;display:inline-flex;align-items:center;text-decoration:none">AirPods কেস</a><a href="#gifts" style="min-height:44px;display:inline-flex;align-items:center;text-decoration:none">গিফট আইটেম</a><a href="shop.html" style="min-height:44px;display:inline-flex;align-items:center;font-weight:700;text-decoration:none">সব প্রোডাক্ট</a><a href="order.html" style="min-height:44px;display:inline-flex;align-items:center;font-weight:700;text-decoration:none">অর্ডার</a><a href="contact.html" style="min-height:44px;display:inline-flex;align-items:center;font-weight:700;text-decoration:none">যোগাযোগ</a></nav></header>
@@ -23,4 +34,5 @@ html.js .reveal{opacity:0}
 <script>
 (function(){var els=document.querySelectorAll('.reveal');if(!('IntersectionObserver' in window)){els.forEach(function(e){e.classList.add('in')});return}var io=new IntersectionObserver(function(es){es.forEach(function(x){if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}})},{threshold:.12});els.forEach(function(e){io.observe(e)})})();
 </script>
+<script src="i18n.js" defer></script>
 </body></html>
